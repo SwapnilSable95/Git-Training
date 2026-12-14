@@ -1,1 +1,1 @@
-Login Timeout = 10 seconds 
+Login Timeout = 30 seconds 
