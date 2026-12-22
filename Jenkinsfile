@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -9,11 +10,16 @@ pipeline {
             }
         }
 
-        stage('Testing') {
+        stage('Execute PyTest') {
             steps {
-                echo 'Executing PyTest test cases'
+                bat '"C:\\Program Files\\Python314\\python.exe" -m pytest -v --junitxml=pytest-results.xml'
             }
         }
 
+        stage('Publish Test Results') {
+            steps {
+                junit 'pytest-results.xml'
+            }
+        }
     }
 }
